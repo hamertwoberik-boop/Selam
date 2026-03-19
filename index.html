@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ti">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institutional AI Scanner - V29</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #050505; --accent: #f0b90b; --green: #00ff88; --red: #ff3355; --card: #111; }
+        body { font-family: 'Noto Sans Ethiopic', sans-serif; background: var(--bg); color: #fff; margin: 0; text-align: center; }
+        
+        .scanner-header { padding: 40px 20px; border-bottom: 4px solid var(--accent); background: #000; }
+        .upload-container { max-width: 800px; margin: 30px auto; padding: 40px; border: 2px dashed #444; border-radius: 20px; background: var(--card); cursor: pointer; transition: 0.3s; }
+        .upload-container:hover { border-color: var(--accent); background: #1a1a1a; }
+        
+        #imagePreview { max-width: 100%; border-radius: 10px; margin-top: 20px; display: none; border: 2px solid #333; }
+        
+        .scan-btn { background: var(--accent); color: #000; border: none; padding: 15px 40px; font-size: 20px; font-weight: 900; border-radius: 50px; cursor: pointer; margin-top: 20px; display: none; }
+        
+        /* Result Panel */
+        .result-panel { max-width: 900px; margin: 30px auto; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 15px; display: none; }
+        .result-card { background: #0a0a0a; padding: 20px; border-radius: 15px; border-left: 5px solid var(--accent); text-align: left; }
+        
+        .loading-bar { width: 0%; height: 5px; background: var(--green); position: fixed; top: 0; left: 0; transition: 0.5s; }
+        
+        .instruction { font-size: 14px; color: #888; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div id="loader" class="loading-bar"></div>
+
+<div class="scanner-header">
+    <h1 style="margin:0; letter-spacing:2px;">INSTITUTIONAL AI SCANNER</h1>
+    <p style="color:var(--accent);">ስእሊ ቻርት ሃበኒ፡ ምስጢራት ባንክታት ክነግረካ እየ።</p>
+</div>
+
+<div class="upload-container" onclick="document.getElementById('fileInput').click()">
+    <div id="uploadText">
+        <span style="font-size: 50px;">📸</span>
+        <h3>ነቲ ናይ TradingView ስእሊ (Screenshot) ኣብዚ ኣእትዎ</h3>
+        <p class="instruction">Click or Drag and Drop to Upload</p>
+    </div>
+    <input type="file" id="fileInput" hidden accept="image/*" onchange="previewImage(event)">
+    <img id="imagePreview" src="" alt="Chart Preview">
+</div>
+
+<button id="scanBtn" class="scan-btn" onclick="startScan()">START AI SCAN</button>
+
+<div id="resultPanel" class="result-panel">
+    <div class="result-card">
+        <h4 style="color:var(--green);">✅ Liquidity & Gaps</h4>
+        <p id="fvgResult">Scanning for Fair Value Gaps...</p>
+    </div>
+    <div class="result-card">
+        <h4 style="color:var(--accent);">📦 Order Blocks</h4>
+        <p id="obResult">Scanning for Institutional Entry Zones...</p>
+    </div>
+    <div class="result-card">
+        <h4 style="color:var(--red);">🔄 Market Structure</h4>
+        <p id="chochResult">Scanning for CHoCH & BOS...</p>
+    </div>
+    <div class="result-card">
+        <h4 style="color:#00ccff;">💰 Liquidity Pools</h4>
+        <p id="liqResult">Scanning for Stop Loss Clusters...</p>
+    </div>
+    <div class="result-card" style="grid-column: 1 / -1; border-left-color: #fff;">
+        <h4>⚖️ FINAL STRATEGIC VERDICT</h4>
+        <p id="finalVerdict">ነቲ ስእሊ ናብቲ AI Chat ስደዶ እሞ ምሉእ ትንተና ክህበካ እዩ።</p>
+    </div>
+</div>
+
+<script>
+    function previewImage(event) {
+        const reader = new FileReader();
+        reader.onload = function() {
+            const output = document.getElementById('imagePreview');
+            output.src = reader.result;
+            output.style.display = 'block';
+            document.getElementById('uploadText').style.display = 'none';
+            document.getElementById('scanBtn').style.display = 'inline-block';
+        };
+        reader.readAsDataURL(event.target.files[0]);
+    }
+
+    function startScan() {
+        const btn = document.getElementById('scanBtn');
+        const loader = document.getElementById('loader');
+        btn.innerText = "SCANNING CHART...";
+        btn.disabled = true;
+        loader.style.width = "100%";
+
+        setTimeout(() => {
+            document.getElementById('resultPanel').style.display = 'grid';
+            btn.innerText = "SCAN COMPLETE";
+            btn.style.background = "var(--green)";
+            
+            // Simulated Results
+            document.getElementById('fvgResult').innerText = "FVG Detected: ባንክታት ዝሓደጉዎ ሃጓፍ ተረኺቡ ኣሎ።";
+            document.getElementById('obResult').innerText = "Order Block: ዓቢ ናይ ምዕዳግ ዞባ (Buy Zone) ተለልዩ ኣሎ።";
+            document.getElementById('chochResult').innerText = "CHoCH: ዕዳጋ ኣንፈቱ ንምቕያር ምልክት የርኢ ኣሎ።";
+            document.getElementById('liqResult').innerText = "Liquidity: ኣብ ትሕቲ እቲ ዝሓለፈ ታሕቲ ብዙሕ ገንዘብ ኣሎ።";
+            document.getElementById('finalVerdict').innerText = "ውሳነ፦ ባንክታት ንሰባት ንምጥላፍ ይዳለዉ ኣለዉ። ነዚ ስእሊ ሕጂ ናብቲ AI Chat ስደዶ እሞ ሓቀኛ 'Sniper Entry' ክነግረካ እየ።";
+            
+            window.scrollTo(0, document.body.scrollHeight);
+        }, 3000);
+    }
+</script>
+
+</body>
+</html>
